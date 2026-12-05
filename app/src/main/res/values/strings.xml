@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MahaSigma</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_subtitle">Sistem Informasi Mahasiswa</string>
+    <string name="splash_start_button">Mulai</string>
+    <string name="cd_splash_illustration">Ilustrasi geometris MahaSigma</string>
+
+    <!-- Header & Navigasi -->
+    <string name="greeting_welcome">Selamat datang</string>
+    <string name="cd_avatar_user">Avatar pengguna MahaSigma</string>
+    <string name="cd_refresh">Muat ulang data mahasiswa</string>
+    <string name="cd_back">Kembali ke halaman sebelumnya</string>
+
+    <!-- Kartu Statistik Bento -->
+    <string name="section_angkatan_title">Angkatan</string>
+    <string name="section_angkatan_hint">Ketuk tahun untuk menyaring</string>
+    <string name="section_angkatan_selected">Filter: Angkatan %1$s</string>
+    <string name="bento_jurusan_label">Jurusan</string>
+    <string name="bento_total_label">Total Mahasiswa</string>
+    <string name="cd_bento_jurusan_icon">Ikon dekoratif jurusan</string>
+    <string name="cd_bento_total_icon">Ikon dekoratif total mahasiswa</string>
+
+    <!-- Kartu Distribusi Jurusan -->
+    <string name="section_distribution_title">Distribusi Jurusan</string>
+    <string name="legend_top_major">Terbanyak</string>
+    <string name="legend_other_major">Lainnya</string>
+    <string name="badge_latest">Terbaru</string>
+    <string name="badge_updated_at">Pukul %1$s</string>
+
+    <!-- Pencarian, Filter & Daftar -->
+    <string name="search_hint">Cari nama atau NIM…</string>
+    <string name="cd_search_icon">Ikon pencarian</string>
+    <string name="cd_clear_search">Hapus teks pencarian</string>
+    <string name="chip_all">Semua</string>
+    <string name="section_student_list">Daftar Mahasiswa</string>
+    <string name="student_count_format">%1$d data</string>
+
+    <!-- Item Kartu Mahasiswa -->
+    <string name="item_nim_format">NIM %1$s</string>
+    <string name="item_angkatan_badge">Angkatan %1$s</string>
+    <string name="cd_edit_student">Lihat dan ubah data mahasiswa</string>
+    <string name="cd_delete_student">Hapus data mahasiswa</string>
+
+    <!-- State Empty, Error & Dialog -->
+    <string name="empty_data_title">Belum ada data mahasiswa</string>
+    <string name="empty_data_subtitle">Tambahkan data mahasiswa pertama untuk mulai mengelola informasi akademik.</string>
+    <string name="empty_search_title">Tidak ada hasil untuk \'%1$s\'</string>
+    <string name="empty_search_subtitle">Coba gunakan kata kunci nama atau NIM lain, atau atur ulang pencarian.</string>
+    <string name="empty_filter_title">Tidak ada mahasiswa yang cocok</string>
+    <string name="empty_filter_subtitle">Tidak ditemukan data pada kombinasi filter angkatan dan jurusan yang dipilih.</string>
+    <string name="action_reset_search">Hapus Pencarian</string>
+    <string name="action_reset_filter">Reset Filter</string>
+    <string name="error_title">Gagal Memuat Data</string>
+    <string name="error_default_message">Terjadi kesalahan saat menghubungkan ke server.</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="cd_state_icon">Ikon status halaman</string>
+
+    <!-- Dialog Konfirmasi Hapus -->
+    <string name="dialog_delete_title">Hapus Data Mahasiswa</string>
+    <string name="dialog_delete_message">Apakah Anda yakin ingin menghapus data %1$s (NIM: %2$s)?</string>
+    <string name="dialog_delete_confirm">Hapus</string>
+    <string name="dialog_delete_cancel">Batal</string>
+
+    <!-- Halaman Form Tambah / Edit -->
+    <string name="action_add_student">Tambah Mahasiswa</string>
+    <string name="form_title_add">Tambah Mahasiswa</string>
+    <string name="form_title_edit">Edit Mahasiswa</string>
+    <string name="form_subtitle_add">Lengkapi identitas akademik mahasiswa baru di bawah ini.</string>
+    <string name="form_subtitle_edit">Perbarui informasi akademik mahasiswa yang dipilih.</string>
+
+    <string name="label_nim">Nomor Induk Mahasiswa (NIM)</string>
+    <string name="hint_nim">Contoh: 240101001</string>
+    <string name="helper_nim">Wajib angka, minimal 9 digit</string>
+
+    <string name="label_nama">Nama Lengkap</string>
+    <string name="hint_nama">Contoh: Budi Santoso</string>
+    <string name="helper_nama">Gunakan huruf tanpa angka</string>
+
+    <string name="label_jurusan">Program Studi / Jurusan</string>
+    <string name="hint_jurusan">Contoh: Teknik Informatika</string>
+    <string name="helper_jurusan">Nama jurusan tanpa angka</string>
+
+    <string name="label_angkatan">Tahun Angkatan</string>
+    <string name="hint_angkatan">Contoh: 2024</string>
+    <string name="helper_angkatan">Tahun masuk (angka)</string>
+
+    <string name="label_email">Alamat Email</string>
+    <string name="hint_email">Contoh: budi@kampus.ac.id</string>
+    <string name="helper_email">Format email aktif yang valid</string>
+
+    <string name="action_save">Simpan</string>
+    <string name="action_saving">Menyimpan…</string>
+</resources>

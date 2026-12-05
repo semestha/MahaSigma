@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootItemMahasiswa"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_grid"
+    android:clickable="true"
+    android:focusable="true"
+    android:stateListAnimator="@animator/press_scale_animator">
+
+    <!-- Latar belakang kartu gelap berpotongan sudut kanan atas (NotchedCardDrawable) -->
+    <LinearLayout
+        android:id="@+id/cardNotchedContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/spacing_card_lg"
+        android:paddingTop="@dimen/spacing_card_sm"
+        android:paddingEnd="@dimen/spacing_card_lg"
+        android:paddingBottom="@dimen/spacing_card_sm"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:background="@drawable/bg_card_dark">
+
+        <!-- Pil NIM aksen di sudut kiri atas kartu -->
+        <TextView
+            android:id="@+id/tvNim"
+            style="@style/TextAppearance.MahaSigma.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="60dp"
+            android:background="@drawable/bg_pill_accent"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:textColor="@color/text_on_light_primary"
+            android:textStyle="bold"
+            tools:text="NIM 240101001" />
+
+        <!-- Nama Lengkap Mahasiswa -->
+        <TextView
+            android:id="@+id/tvNama"
+            style="@style/TextAppearance.MahaSigma.CardTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:layout_marginEnd="44dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/text_on_dark_primary"
+            tools:text="Semestha Abdu Fathi" />
+
+        <!-- Program Studi / Jurusan -->
+        <TextView
+            android:id="@+id/tvJurusan"
+            style="@style/TextAppearance.MahaSigma.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text_on_dark_secondary"
+            tools:text="Teknik Informatika" />
+
+        <!-- Baris bawah: Badge Angkatan & Email di kiri, Tombol Hapus di kanan -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvAngkatanBadge"
+                style="@style/TextAppearance.MahaSigma.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_accent"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="3dp"
+                android:textColor="@color/text_on_light_primary"
+                tools:text="Angkatan 2024" />
+
+            <TextView
+                android:id="@+id/tvEmail"
+                style="@style/TextAppearance.MahaSigma.Label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/text_on_dark_secondary"
+                tools:text="semestha@kampus.ac.id" />
+
+            <ImageButton
+                android:id="@+id/btnDelete"
+                android:layout_width="@dimen/touch_target_min"
+                android:layout_height="@dimen/touch_target_min"
+                android:background="@drawable/bg_circle_delete_dark"
+                android:contentDescription="@string/cd_delete_student"
+                android:padding="14dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_delete_20" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Tombol bulat aksen 40dp bersarang di potongan sudut kanan atas kartu -->
+    <ImageButton
+        android:id="@+id/btnActionArrow"
+        android:layout_width="@dimen/size_circle_button"
+        android:layout_height="@dimen/size_circle_button"
+        android:background="@drawable/bg_circle_accent_40"
+        android:contentDescription="@string/cd_edit_student"
+        android:padding="8dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_chevron_right_24"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

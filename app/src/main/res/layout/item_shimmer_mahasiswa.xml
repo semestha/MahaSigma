@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/spacing_screen"
+    android:paddingTop="@dimen/spacing_xs">
+
+    <com.semesthaabdufathi.mahasigma.presentation.ui.ShimmerView
+        android:layout_width="match_parent"
+        android:layout_height="136dp"
+        android:layout_marginBottom="@dimen/spacing_grid" />
+
+    <com.semesthaabdufathi.mahasigma.presentation.ui.ShimmerView
+        android:layout_width="match_parent"
+        android:layout_height="136dp"
+        android:layout_marginBottom="@dimen/spacing_grid" />
+
+    <com.semesthaabdufathi.mahasigma.presentation.ui.ShimmerView
+        android:layout_width="match_parent"
+        android:layout_height="136dp" />
+
+</LinearLayout>

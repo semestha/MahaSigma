@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Background Utama (60%) -->
+    <color name="bg_primary">#F0FDFB</color>
+
+    <!-- Kartu Gelap & Tombol Utama (30%) -->
+    <color name="dark_primary">#0D1F1D</color>
+    <color name="dark_secondary">#122624</color>
+
+    <!-- Aksen (10%) & Aksen Sekunder -->
+    <color name="accent_mint">#40FFDD</color>
+    <color name="accent_teal">#00BFA5</color>
+    <color name="pastel_mint_splash">#B2F5EA</color>
+
+    <!-- Surface Form & Input -->
+    <color name="surface_white">#FFFFFF</color>
+
+    <!-- Teks di Atas Terang -->
+    <color name="text_on_light_primary">#0D1F1D</color>
+    <color name="text_on_light_secondary">#4A6562</color>
+
+    <!-- Teks di Atas Gelap -->
+    <color name="text_on_dark_primary">#FFFFFF</color>
+    <color name="text_on_dark_secondary">#B2DFDB</color>
+
+    <!-- Netral, Nonaktif & Divider -->
+    <color name="neutral_inactive">#C9DCD9</color>
+    <color name="neutral_inactive_25">#40C9DCD9</color>
+    <color name="divider_mint">#D5EFEA</color>
+
+    <!-- Status Error -->
+    <color name="error_on_light">#D32F2F</color>
+    <color name="error_on_dark">#FF8A80</color>
+    <color name="error_dark_bg_15">#26FF8A80</color>
+
+    <!-- Overlay & Gradient Fade -->
+    <color name="accent_overlay_20">#3340FFDD</color>
+    <color name="bg_primary_90">#E6F0FDFB</color>
+    <color name="bg_primary_0">#00F0FDFB</color>
+</resources>

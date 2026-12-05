@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootForm"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary"
+    tools:context=".presentation.ui.FormActivity">
+
+    <!-- HEADER: Tombol Kembali Bulat 40dp + Judul Layar -->
+    <LinearLayout
+        android:id="@+id/layoutFormHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_screen"
+        android:paddingTop="@dimen/spacing_md"
+        android:paddingBottom="@dimen/spacing_sm"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="@dimen/touch_target_min"
+            android:layout_height="@dimen/touch_target_min"
+            android:background="@drawable/bg_circle_dark"
+            android:contentDescription="@string/cd_back"
+            android:padding="12dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_arrow_back_24"
+            android:stateListAnimator="@animator/press_scale_animator" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_md"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvFormTitle"
+                style="@style/TextAppearance.MahaSigma.ScreenTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/form_title_add" />
+
+            <TextView
+                android:id="@+id/tvFormSubtitle"
+                style="@style/TextAppearance.MahaSigma.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/form_subtitle_add"
+                android:textColor="@color/text_on_light_secondary" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- AREA FORM SCROLLABLE -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollForm"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingHorizontal="@dimen/spacing_screen"
+        android:paddingTop="@dimen/spacing_sm"
+        android:paddingBottom="104dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutFormHeader">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_white"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_card_lg">
+
+            <!-- FIELD 1: NIM -->
+            <TextView
+                style="@style/TextAppearance.MahaSigma.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_nim"
+                android:textColor="@color/text_on_light_primary" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilNim"
+                style="@style/Widget.MahaSigma.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:helperText="@string/helper_nim"
+                app:startIconDrawable="@drawable/ic_badge_24">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etNim"
+                    style="@style/TextAppearance.MahaSigma.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_nim"
+                    android:imeOptions="actionNext"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:textColor="@color/text_on_light_primary"
+                    android:textColorHint="@color/text_on_light_secondary" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- FIELD 2: NAMA LENGKAP -->
+            <TextView
+                style="@style/TextAppearance.MahaSigma.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_card_sm"
+                android:text="@string/label_nama"
+                android:textColor="@color/text_on_light_primary" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilNama"
+                style="@style/Widget.MahaSigma.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:helperText="@string/helper_nama"
+                app:startIconDrawable="@drawable/ic_person_24">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etNama"
+                    style="@style/TextAppearance.MahaSigma.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_nama"
+                    android:imeOptions="actionNext"
+                    android:inputType="textPersonName"
+                    android:maxLines="1"
+                    android:textColor="@color/text_on_light_primary"
+                    android:textColorHint="@color/text_on_light_secondary" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- FIELD 3: JURUSAN -->
+            <TextView
+                style="@style/TextAppearance.MahaSigma.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_card_sm"
+                android:text="@string/label_jurusan"
+                android:textColor="@color/text_on_light_primary" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilJurusan"
+                style="@style/Widget.MahaSigma.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:helperText="@string/helper_jurusan"
+                app:startIconDrawable="@drawable/ic_major_24">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etJurusan"
+                    style="@style/TextAppearance.MahaSigma.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_jurusan"
+                    android:imeOptions="actionNext"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textColor="@color/text_on_light_primary"
+                    android:textColorHint="@color/text_on_light_secondary" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- FIELD 4: ANGKATAN -->
+            <TextView
+                style="@style/TextAppearance.MahaSigma.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_card_sm"
+                android:text="@string/label_angkatan"
+                android:textColor="@color/text_on_light_primary" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilAngkatan"
+                style="@style/Widget.MahaSigma.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:helperText="@string/helper_angkatan"
+                app:startIconDrawable="@drawable/ic_calendar_24">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etAngkatan"
+                    style="@style/TextAppearance.MahaSigma.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_angkatan"
+                    android:imeOptions="actionNext"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:textColor="@color/text_on_light_primary"
+                    android:textColorHint="@color/text_on_light_secondary" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- FIELD 5: EMAIL -->
+            <TextView
+                style="@style/TextAppearance.MahaSigma.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_card_sm"
+                android:text="@string/label_email"
+                android:textColor="@color/text_on_light_primary" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilEmail"
+                style="@style/Widget.MahaSigma.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:helperText="@string/helper_email"
+                app:startIconDrawable="@drawable/ic_email_24">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etEmail"
+                    style="@style/TextAppearance.MahaSigma.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_email"
+                    android:imeOptions="actionDone"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"
+                    android:textColor="@color/text_on_light_primary"
+                    android:textColorHint="@color/text_on_light_secondary" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- GRADIENT FADE BAWAH -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="96dp"
+        android:background="@drawable/bg_bottom_fade"
+        android:clickable="false"
+        android:focusable="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- KONTAINER TOMBOL SIMPAN PIL LEBAR PENUH + INDIKATOR LOADING KECIL -->
+    <FrameLayout
+        android:id="@+id/layoutBottomAction"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_screen"
+        android:layout_marginBottom="@dimen/spacing_card_sm"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSimpan"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_button_primary"
+            android:backgroundTint="@color/dark_primary"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:stateListAnimator="@animator/press_scale_animator"
+            android:text="@string/action_save"
+            android:textAllCaps="false"
+            android:textColor="@color/text_on_dark_primary"
+            android:textSize="@dimen/text_size_card_title"
+            app:cornerRadius="@dimen/radius_pill"
+            app:elevation="@dimen/elevation_none" />
+
+        <ProgressBar
+            android:id="@+id/progressBarForm"
+            style="?android:attr/progressBarStyleSmall"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="@dimen/spacing_card_lg"
+            android:elevation="4dp"
+            android:indeterminateTint="@color/accent_mint"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

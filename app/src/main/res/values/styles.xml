@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tipografi -->
+    <style name="TextAppearance.MahaSigma.Stat" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/plus_jakarta_sans_extrabold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_extrabold</item>
+        <item name="android:textSize">@dimen/text_size_stat</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TextAppearance.MahaSigma.Wordmark" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/plus_jakarta_sans_extrabold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_extrabold</item>
+        <item name="android:textSize">@dimen/text_size_wordmark</item>
+        <item name="android:textColor">@color/text_on_light_primary</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="TextAppearance.MahaSigma.ScreenTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:textSize">@dimen/text_size_screen_title</item>
+        <item name="android:textColor">@color/text_on_light_primary</item>
+    </style>
+
+    <style name="TextAppearance.MahaSigma.CardTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:textSize">@dimen/text_size_card_title</item>
+    </style>
+
+    <style name="TextAppearance.MahaSigma.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:textSize">@dimen/text_size_body</item>
+    </style>
+
+    <style name="TextAppearance.MahaSigma.Label" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/plus_jakarta_sans_medium</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_medium</item>
+        <item name="android:textSize">@dimen/text_size_label</item>
+    </style>
+
+    <!-- Komponen Filter Chip Pil -->
+    <style name="Widget.MahaSigma.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/selector_chip_bg</item>
+        <item name="android:textColor">@color/selector_chip_text</item>
+        <item name="chipStrokeColor">@color/selector_chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipCornerRadius">@dimen/radius_pill</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipMinHeight">40dp</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="chipStartPadding">14dp</item>
+        <item name="chipEndPadding">14dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.MahaSigma.Label</item>
+    </style>
+
+    <!-- Komponen Form TextInputLayout -->
+    <style name="Widget.MahaSigma.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundMode">outline</item>
+        <item name="boxBackgroundColor">@color/surface_white</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_input</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_input</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_input</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_input</item>
+        <item name="boxStrokeColor">@color/selector_input_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintEnabled">false</item>
+        <item name="errorTextColor">@color/error_on_light</item>
+        <item name="boxStrokeErrorColor">@color/error_on_light</item>
+        <item name="helperTextTextColor">@color/text_on_light_secondary</item>
+        <item name="startIconTint">@color/text_on_light_secondary</item>
+    </style>
+
+    <!-- Dialog Konfirmasi Rounded 24dp -->
+    <style name="ThemeOverlay.MahaSigma.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:windowBackground">@drawable/bg_dialog_rounded</item>
+        <item name="colorSurface">@color/surface_white</item>
+        <item name="colorOnSurface">@color/text_on_light_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_on_light_secondary</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.MahaSigma.Dialog.PositiveButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.MahaSigma.Dialog.NegativeButton</item>
+    </style>
+
+    <style name="Widget.MahaSigma.Dialog.PositiveButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/error_on_light</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_bold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_bold</item>
+    </style>
+
+    <style name="Widget.MahaSigma.Dialog.NegativeButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/text_on_light_primary</item>
+        <item name="fontFamily">@font/plus_jakarta_sans_semibold</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans_semibold</item>
+    </style>
+</resources>

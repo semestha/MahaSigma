@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bentuk (Corner Radius) -->
+    <dimen name="radius_card_large">24dp</dimen>
+    <dimen name="radius_card_list">20dp</dimen>
+    <dimen name="radius_input">16dp</dimen>
+    <dimen name="radius_dialog">24dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
+
+    <!-- Jarak & Ukuran -->
+    <dimen name="spacing_screen">20dp</dimen>
+    <dimen name="spacing_grid">12dp</dimen>
+    <dimen name="spacing_card_sm">16dp</dimen>
+    <dimen name="spacing_card_lg">20dp</dimen>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+
+    <dimen name="height_button_primary">56dp</dimen>
+    <dimen name="height_search_bar">52dp</dimen>
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="size_circle_button">40dp</dimen>
+    <dimen name="size_avatar_scalloped">52dp</dimen>
+    <dimen name="size_angkatan_circle">36dp</dimen>
+    <dimen name="elevation_none">0dp</dimen>
+
+    <!-- Tipografi -->
+    <dimen name="text_size_stat">40sp</dimen>
+    <dimen name="text_size_wordmark">40sp</dimen>
+    <dimen name="text_size_screen_title">22sp</dimen>
+    <dimen name="text_size_card_title">16sp</dimen>
+    <dimen name="text_size_body">14sp</dimen>
+    <dimen name="text_size_label">12sp</dimen>
+</resources>
