@@ -2,6 +2,7 @@ package com.semesthaabdufathi.mahasigma
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
@@ -35,6 +36,7 @@ import com.semesthaabdufathi.mahasigma.presentation.ui.MahasiswaAdapter
 import com.semesthaabdufathi.mahasigma.presentation.viewmodel.ActionUiState
 import com.semesthaabdufathi.mahasigma.presentation.viewmodel.MahasiswaUiState
 import com.semesthaabdufathi.mahasigma.presentation.viewmodel.MahasiswaViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -56,6 +58,7 @@ class MainActivity : AppCompatActivity() {
     private var selectedAngkatan: String? = null
     private var selectedJurusan: String? = null
     private var hasAnimatedStats = false
+    private var loadingStartedAt: Long = 0L
 
     private val formLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -101,7 +104,6 @@ class MainActivity : AppCompatActivity() {
             this,
             appContainer.provideViewModelFactory()
         )[MahasiswaViewModel::class.java]
-
 
         setupRecyclerView()
         setupListeners()
@@ -185,6 +187,16 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
+    private suspend fun awaitMinimumShimmerDuration(minDurationMs: Long = 800L) {
+        if (loadingStartedAt > 0L) {
+            val elapsed = SystemClock.elapsedRealtime() - loadingStartedAt
+            if (elapsed < minDurationMs) {
+                delay(minDurationMs - elapsed)
+            }
+            loadingStartedAt = 0L
+        }
+    }
+
     private fun observeStates() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -192,9 +204,10 @@ class MainActivity : AppCompatActivity() {
                     viewModel.uiState.collect { state ->
                         when (state) {
                             is MahasiswaUiState.Loading -> {
-                                if (!binding.swipeRefresh.isRefreshing) {
-                                    binding.layoutLoading.visibility = View.VISIBLE
+                                if (loadingStartedAt == 0L) {
+                                    loadingStartedAt = SystemClock.elapsedRealtime()
                                 }
+                                binding.layoutLoading.visibility = View.VISIBLE
                                 binding.layoutStatsSection.visibility = View.GONE
                                 binding.rvMahasiswa.visibility = View.GONE
                                 binding.layoutEmpty.visibility = View.GONE
@@ -204,6 +217,7 @@ class MainActivity : AppCompatActivity() {
                             }
 
                             is MahasiswaUiState.Success -> {
+                                awaitMinimumShimmerDuration()
                                 binding.swipeRefresh.isRefreshing = false
                                 binding.layoutLoading.visibility = View.GONE
                                 binding.layoutError.visibility = View.GONE
@@ -226,6 +240,7 @@ class MainActivity : AppCompatActivity() {
                             }
 
                             is MahasiswaUiState.Empty -> {
+                                awaitMinimumShimmerDuration()
                                 binding.swipeRefresh.isRefreshing = false
                                 binding.layoutLoading.visibility = View.GONE
                                 binding.layoutStatsSection.visibility = View.GONE
@@ -269,6 +284,7 @@ class MainActivity : AppCompatActivity() {
                             }
 
                             is MahasiswaUiState.Error -> {
+                                awaitMinimumShimmerDuration()
                                 binding.swipeRefresh.isRefreshing = false
                                 binding.layoutLoading.visibility = View.GONE
                                 binding.layoutStatsSection.visibility = View.GONE

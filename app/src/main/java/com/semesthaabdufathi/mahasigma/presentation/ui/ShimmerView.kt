@@ -3,6 +3,7 @@ package com.semesthaabdufathi.mahasigma.presentation.ui
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
@@ -13,6 +14,7 @@ import android.util.AttributeSet
 import android.view.View
 import android.view.animation.LinearInterpolator
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import com.semesthaabdufathi.mahasigma.R
 
 /**
@@ -26,7 +28,12 @@ class ShimmerView @JvmOverloads constructor(
 ) : View(context, attrs, defStyleAttr) {
 
     private val baseColor = ContextCompat.getColor(context, R.color.dark_primary)
-    private val highlightColor = ContextCompat.getColor(context, R.color.dark_secondary)
+    private val midGlowColor = ColorUtils.blendARGB(baseColor, Color.WHITE, 0.14f)
+    private val highlightColor = ColorUtils.blendARGB(
+        baseColor,
+        ContextCompat.getColor(context, R.color.accent_mint),
+        0.32f
+    )
     private val cornerRadius = resources.getDimension(R.dimen.radius_card_list)
 
     private val shimmerPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -37,7 +44,7 @@ class ShimmerView @JvmOverloads constructor(
     private var translateFraction = -1f
 
     private val shimmerAnimator = ValueAnimator.ofFloat(-1f, 2f).apply {
-        duration = 1200L
+        duration = 900L
         repeatCount = ValueAnimator.INFINITE
         repeatMode = ValueAnimator.RESTART
         interpolator = LinearInterpolator()
@@ -57,10 +64,10 @@ class ShimmerView @JvmOverloads constructor(
             gradientShader = LinearGradient(
                 0f,
                 0f,
-                w.toFloat(),
-                0f,
-                intArrayOf(baseColor, highlightColor, baseColor),
-                floatArrayOf(0.15f, 0.5f, 0.85f),
+                w * 0.85f,
+                h * 0.35f,
+                intArrayOf(baseColor, midGlowColor, highlightColor, midGlowColor, baseColor),
+                floatArrayOf(0.08f, 0.34f, 0.50f, 0.66f, 0.92f),
                 Shader.TileMode.CLAMP
             )
             shimmerPaint.shader = gradientShader
@@ -84,7 +91,7 @@ class ShimmerView @JvmOverloads constructor(
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        if (!shimmerAnimator.isStarted) {
+        if (!shimmerAnimator.isRunning) {
             shimmerAnimator.start()
         }
     }
